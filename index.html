@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles/style.css">
+    <!-- Font Awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Ludo</title>
+</head>
+<body>
+    <div id="ludo-board">
+        <div id="houses">
+            <div class="house red">
+                <div class="token-parking"></div>
+                <div class="token-parking"></div>
+                <div class="token-parking"></div>
+                <div class="token-parking"></div>
+            </div>
+            <div class="house green">
+                <div class="token-parking"></div>
+                <div class="token-parking"></div>
+                <div class="token-parking"></div>
+                <div class="token-parking"></div>
+            </div>
+            <div class="house blue">
+                <div class="token-parking"></div>
+                <div class="token-parking"></div>
+                <div class="token-parking"></div>
+                <div class="token-parking"></div>
+            </div>
+            <div class="house yellow">
+                <div class="token-parking"></div>
+                <div class="token-parking"></div>
+                <div class="token-parking"></div>
+                <div class="token-parking"></div>
+            </div>
+        </div>
+        <div id="ludo-rows" class="ludo-grid">
+            <div class="row">
+                <div class="row-half">
+                    <div class="cell"></div>
+                    <div class="cell red"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                </div>
+                <div class="row-half">
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell yellow"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="row-half">
+                    <div class="cell"></div>
+                    <div class="cell red"></div>
+                    <div class="cell red"></div>
+                    <div class="cell red"></div>
+                    <div class="cell red"></div>
+                    <div class="cell red"></div>
+                </div>
+                <div class="row-half">
+                    <div class="cell yellow"></div>
+                    <div class="cell yellow"></div>
+                    <div class="cell yellow"></div>
+                    <div class="cell yellow"></div>
+                    <div class="cell yellow"></div>
+                    <div class="cell"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="row-half">
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell red"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                </div>
+                <div class="row-half">
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell yellow"></div>
+                    <div class="cell"></div>
+                </div>
+            </div>
+        </div>
+        <div id="ludo-columns" class="ludo-grid">
+            <div class="row">
+                <div class="row-half">
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell green"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                </div>
+                <div class="row-half">
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell blue"></div>
+                    <div class="cell"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="row-half">
+                    <div class="cell"></div>
+                    <div class="cell green"></div>
+                    <div class="cell green"></div>
+                    <div class="cell green"></div>
+                    <div class="cell green"></div>
+                    <div class="cell green"></div>
+                </div>
+                <div class="row-half">
+                    <div class="cell blue"></div>
+                    <div class="cell blue"></div>
+                    <div class="cell blue"></div>
+                    <div class="cell blue"></div>
+                    <div class="cell blue"></div>
+                    <div class="cell"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="row-half">
+                    <div class="cell"></div>
+                    <div class="cell green"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                </div>
+                <div class="row-half">
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                    <div class="cell blue"></div>
+                    <div class="cell"></div>
+                    <div class="cell"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="destination-red" class="destination red"></div>
+        <div id="destination-green" class="destination green"></div>
+        <div id="destination-blue" class="destination blue"></div>
+        <div id="destination-yellow" class="destination yellow"></div>
+
+        <div class="token red" id="red-token-01" onclick="selectToken(0)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+        <div class="token red" id="red-token-02" onclick="selectToken(1)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+        <div class="token red" id="red-token-03" onclick="selectToken(2)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+        <div class="token red" id="red-token-04" onclick="selectToken(3)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+
+        <div class="token green" id="green-token-01" onclick="selectToken(4)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+        <div class="token green" id="green-token-02" onclick="selectToken(5)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+        <div class="token green" id="green-token-03" onclick="selectToken(6)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+        <div class="token green" id="green-token-04" onclick="selectToken(7)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+
+        <div class="token yellow" id="yellow-token-01" onclick="selectToken(8)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+        <div class="token yellow" id="yellow-token-02" onclick="selectToken(9)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+        <div class="token yellow" id="yellow-token-03" onclick="selectToken(10)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+        <div class="token yellow" id="yellow-token-04" onclick="selectToken(11)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+
+        <div class="token blue" id="blue-token-01" onclick="selectToken(12)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+        <div class="token blue" id="blue-token-02" onclick="selectToken(13)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+        <div class="token blue" id="blue-token-03" onclick="selectToken(14)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+        <div class="token blue" id="blue-token-04" onclick="selectToken(15)"><div class="token-inner-wrapper"><div class="token-inner"></div></div></div>
+
+        <div id="red-dice">
+            <div id="dice-red-01" class="dice">
+                <div class="side one">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side two">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side three">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side four">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side five">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side six">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+            </div>
+
+            <div id="dice-red-02" class="dice">
+                <div class="side one">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side two">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side three">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side four">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side five">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side six">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="green-dice">
+            <div id="dice-green-01" class="dice">
+                <div class="side one">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side two">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side three">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side four">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side five">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side six">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+            </div>
+
+            <div id="dice-green-02" class="dice">
+                <div class="side one">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side two">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side three">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side four">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side five">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side six">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="yellow-dice">
+            <div id="dice-yellow-01" class="dice">
+                <div class="side one">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side two">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side three">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side four">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side five">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side six">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+            </div>
+
+            <div id="dice-yellow-02" class="dice">
+                <div class="side one">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side two">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side three">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side four">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side five">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side six">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="blue-dice">
+            <div id="dice-blue-01" class="dice">
+                <div class="side one">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side two">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side three">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side four">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side five">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side six">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+            </div>
+
+            <div id="dice-blue-02" class="dice">
+                <div class="side one">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side two">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side three">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side four">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side five">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+                <div class="side six">
+                    <div class="dot top-left"></div>
+                    <div class="dot top-middle"></div>
+                    <div class="dot top-right"></div>
+                    <div class="dot middle-left"></div>
+                    <div class="dot middle-middle"></div>
+                    <div class="dot middle-right"></div>
+                    <div class="dot bottom-left"></div>
+                    <div class="dot bottom-middle"></div>
+                    <div class="dot bottom-right"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="locks">
+            <div class="lock" id="red-lock">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <div class="lock" id="green-lock">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <div class="lock" id="blue-lock">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <div class="lock" id="yellow-lock">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="red-avatar" class="profile">
+        <div class="roll-dice-button red" id="dice-roll-button-red" onclick="rollTwoDice('red')">
+            <i class="fa-solid fa-dice"></i>
+        </div>
+        <div class="avatar red">
+            <i class="fa-solid fa-user-ninja"></i>
+        </div>
+        <span class="profile-name">Player</span>
+        <div class="dice-space">
+        </div>
+    </div>
+
+    <div id="green-avatar" class="profile">
+        <div class="roll-dice-button green" id="dice-roll-button-green" onclick="rollTwoDice('green')">
+            <i class="fa-solid fa-dice"></i>
+        </div>
+        <div class="avatar green">
+            <i class="fa-solid fa-user-ninja"></i>
+        </div>
+        <span class="profile-name">Green</span>
+        <div class="dice-space">
+        </div>
+    </div>
+
+    <div id="yellow-avatar" class="profile">
+        <div class="roll-dice-button yellow" id="dice-roll-button-yellow" onclick="rollTwoDice('yellow')">
+            <i class="fa-solid fa-dice"></i>
+        </div>
+        <div class="avatar yellow">
+            <i class="fa-solid fa-user-ninja"></i>
+        </div>
+        <span class="profile-name">Yellow</span>
+        <div class="dice-space">
+        </div>
+    </div>
+
+    <div id="blue-avatar" class="profile">
+        <div class="roll-dice-button blue" id="dice-roll-button-blue" onclick="rollTwoDice('blue')">
+            <i class="fa-solid fa-dice"></i>
+        </div>
+        <div class="avatar blue">
+            <i class="fa-solid fa-user-ninja"></i>
+        </div>
+        <span class="profile-name">Blue</span>
+        <div class="dice-space">
+        </div>
+    </div>
+
+    <div id="win">
+        <i class="fa-solid fa-trophy"></i>
+        <span id="win-text"></span>
+        <i class="fa-solid fa-rotate-left reset-button" onclick="reset()"></i>
+    </div>
+
+    <script src="./scripts/script.js"></script>
+</body>
+</html>
